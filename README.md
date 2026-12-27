@@ -6,6 +6,12 @@ Versions 0.3.x and 0.4.x of this addon require Blender 4.2 or 4.3.
 
 Versions 0.5.0 or later require Blender 4.4 or later.
 
+# Baking camera shake
+
+To bake shake into a camera's transform keyframes, use Blender's **Bake Action** with **Visual Keying** enabled and **Bake Data** set to **Object**. If the camera is duplicated for comparison or backup, first run **Fix All Camera Shakes** in Camera Shakify's **Misc Utilities**, before baking. Duplicated cameras can otherwise share the helper objects created for the shake; removing a shake from one camera can remove the other camera's shake too, even if its baked animation is correct.
+
+After baking, remove the shake items from the baked camera so the shake is not applied on top of the baked keys. Blender's **Clear Constraints** bake option also removes constraints, including any unrelated ones, so use it only if that is intended. Keep the unbaked backup for comparison.
+
 # License
 
 The code in this addon is licensed under the GNU General Public License, version 3.  Please see LICENSE_CODE.md for details.
